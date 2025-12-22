@@ -19,7 +19,12 @@ void insert(List * list, int value) {		// Inserts a node at the start of a list
 }
 
 void insert_at_end(List * list, int value) {
-	// To be completed
+	while (*list != NULL) {
+		list = &((*list)->next);
+	}
+	*list = malloc(sizeof(struct listnode));
+	(*list)->value = value;
+	(*list)->next = NULL;
 }
 
 void print(List list) {
@@ -60,7 +65,14 @@ void delete(List * list, int value) {
 }
 
 void reverse(List * list) {
-	// To be completed
+	List prev = NULL, curr = *list, next = NULL;
+	while (curr != NULL) {
+		next = curr->next;
+		curr->next = prev;
+		prev = curr;
+		curr = next;
+	}
+	*list = prev;
 }
 
 int main(int argc, char **argv) {
