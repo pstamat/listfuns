@@ -75,6 +75,27 @@ void reverse(List * list) {
 	*list = prev;
 }
 
+void reverse_rec(List * list) {
+	List first, rest;
+	if (*list == NULL || (*list)->next == NULL)
+		return;
+	first = *list;
+	rest  = (*list)->next;
+	reverse_rec(&((*list)->next));
+	rest->next = first;
+	*list = first->next;
+	first->next = NULL;
+}
+
+void free_list(List list) {
+	List rest;
+	while (list != NULL)  {
+		rest = list->next;
+		free(list);
+		list = rest;
+	}
+}
+
 int main(int argc, char **argv) {
 	int val, selection;
 	List list = NULL;
@@ -91,6 +112,8 @@ int main(int argc, char **argv) {
 		printf(" 5. Insert a node at the end of the list\n");
 		printf(" 6. Delete a node from the list\n");
 		printf(" 7. Reverse the list\n");
+		printf(" 8. Reverse the list (recursively)\n");
+		printf(" 9. Free the list\n");
 		printf(" 0. Exit\n");
 		printf("\n Your selection: ");
 		scanf("%d", &selection);
@@ -131,6 +154,14 @@ int main(int argc, char **argv) {
 			case 7:
 				reverse(&list);
 				print(list);
+				break;
+			case 8:
+				reverse_rec(&list);
+				print(list);
+				break;
+			case 9:
+				free_list(list);
+				list = NULL;
 				break;
 		}
 	} while (selection != 0);
